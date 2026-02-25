@@ -1,7 +1,8 @@
+
 {
   "expo": {
-    "name": "you-are-a-senior-ios",
-    "slug": "you-are-a-senior-ios",
+    "name": "Exit Ready",
+    "slug": "exit-ready",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/app-icon-nnd.png",
@@ -10,22 +11,25 @@
     "splash": {
       "image": "./assets/images/app-icon-nnd.png",
       "resizeMode": "contain",
-      "backgroundColor": "#000000"
+      "backgroundColor": "#1e3a5f"
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.anonymous.Natively",
+      "bundleIdentifier": "com.exitready.app",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
-      }
+      },
+      "buildNumber": "1"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/app-icon-nnd.png",
-        "backgroundColor": "#000000"
+        "backgroundColor": "#1e3a5f"
       },
       "edgeToEdgeEnabled": true,
-      "package": "com.anonymous.Natively"
+      "package": "com.exitready.app",
+      "versionCode": 1,
+      "permissions": []
     },
     "web": {
       "favicon": "./assets/images/final_quest_240x240.png",
@@ -34,14 +38,21 @@
     "plugins": [
       "expo-font",
       "expo-router",
-      "expo-web-browser"
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#1e3a5f",
+          "image": "./assets/images/app-icon-nnd.png",
+          "imageWidth": 200
+        }
+      ]
     ],
-    "scheme": "you-are-a-senior-ios",
+    "scheme": "exitready",
     "experiments": {
       "typedRoutes": true
     },
     "extra": {
       "router": {}
-    }
+    },
   }
 }

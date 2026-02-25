@@ -16,6 +16,12 @@ export default function WelcomeScreen() {
     router.push('/assessment');
   };
 
+  const successColor = colors.success;
+  const warningColor = colors.warning;
+  const dangerColor = colors.danger;
+  const accentColor = colors.accent;
+  const whiteColor = '#ffffff';
+
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
@@ -36,7 +42,7 @@ export default function WelcomeScreen() {
             Get a brutally honest assessment of how ready your business is for acquisition or sale.
           </Text>
           <Text style={styles.cardText}>
-            This 40-question assessment analyzes your financial stability, operational maturity, legal compliance, and more.
+            This assessment analyzes your financial stability, operational maturity, legal compliance, and more.
           </Text>
         </View>
 
@@ -47,7 +53,7 @@ export default function WelcomeScreen() {
               ios_icon_name="checkmark.circle.fill"
               android_material_icon_name="check-circle"
               size={20}
-              color={colors.success}
+              color={successColor}
             />
             <Text style={styles.bulletText}>Exit Readiness Score (0-100)</Text>
           </View>
@@ -56,7 +62,7 @@ export default function WelcomeScreen() {
               ios_icon_name="exclamationmark.triangle.fill"
               android_material_icon_name="warning"
               size={20}
-              color={colors.warning}
+              color={warningColor}
             />
             <Text style={styles.bulletText}>Risk Tier Assessment</Text>
           </View>
@@ -65,7 +71,7 @@ export default function WelcomeScreen() {
               ios_icon_name="chart.line.downtrend.xyaxis"
               android_material_icon_name="trending-down"
               size={20}
-              color={colors.danger}
+              color={dangerColor}
             />
             <Text style={styles.bulletText}>Estimated Valuation Haircut Range</Text>
           </View>
@@ -74,7 +80,7 @@ export default function WelcomeScreen() {
               ios_icon_name="flag.fill"
               android_material_icon_name="flag"
               size={20}
-              color={colors.danger}
+              color={dangerColor}
             />
             <Text style={styles.bulletText}>Top 5 Buyer Red Flags</Text>
           </View>
@@ -83,7 +89,7 @@ export default function WelcomeScreen() {
               ios_icon_name="wrench.and.screwdriver.fill"
               android_material_icon_name="build"
               size={20}
-              color={colors.accent}
+              color={accentColor}
             />
             <Text style={styles.bulletText}>Top 5 Fixes Ranked by Impact</Text>
           </View>
@@ -102,7 +108,7 @@ export default function WelcomeScreen() {
             ios_icon_name="arrow.right"
             android_material_icon_name="arrow-forward"
             size={20}
-            color="#ffffff"
+            color={whiteColor}
           />
         </TouchableOpacity>
 

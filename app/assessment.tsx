@@ -18,6 +18,8 @@ export default function AssessmentScreen() {
   const currentQuestion = assessmentQuestions[currentQuestionIndex];
   const progressPercentage = ((currentQuestionIndex + 1) / assessmentQuestions.length) * 100;
   const questionNumberText = `${currentQuestionIndex + 1} of ${assessmentQuestions.length}`;
+  const accentColorValue = colors.accent;
+  const textSecondaryColor = colors.textSecondary;
 
   console.log('Assessment screen - Question:', currentQuestionIndex + 1);
 
@@ -104,7 +106,7 @@ export default function AssessmentScreen() {
               ios_icon_name="info.circle"
               android_material_icon_name="info"
               size={24}
-              color={colors.accent}
+              color={accentColorValue}
             />
           </TouchableOpacity>
         </View>
@@ -123,7 +125,7 @@ export default function AssessmentScreen() {
                   ios_icon_name="chevron.right"
                   android_material_icon_name="arrow-forward"
                   size={20}
-                  color={colors.textSecondary}
+                  color={textSecondaryColor}
                 />
               </TouchableOpacity>
             );
@@ -150,7 +152,7 @@ export default function AssessmentScreen() {
                   ios_icon_name="xmark.circle.fill"
                   android_material_icon_name="cancel"
                   size={28}
-                  color={colors.textSecondary}
+                  color={textSecondaryColor}
                 />
               </TouchableOpacity>
             </View>

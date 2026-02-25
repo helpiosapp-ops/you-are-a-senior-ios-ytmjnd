@@ -47,6 +47,10 @@ export default function ResultsScreen() {
   const scoreText = result.overallScore.toString();
   const riskTierText = result.riskTier;
   const haircutRangeText = `${result.valuationHaircutMin}-${result.valuationHaircutMax}%`;
+  const dangerColorValue = colors.danger;
+  const accentColorValue = colors.accent;
+  const primaryColorValue = colors.primary;
+  const textSecondaryColorValue = colors.textSecondary;
 
   return (
     <SafeAreaView style={styles.container}>
@@ -56,7 +60,7 @@ export default function ResultsScreen() {
             ios_icon_name="chart.bar.fill"
             android_material_icon_name="assessment"
             size={48}
-            color={colors.primary}
+            color={primaryColorValue}
           />
           <Text style={styles.title}>Exit Readiness Report</Text>
         </View>
@@ -85,7 +89,7 @@ export default function ResultsScreen() {
             ios_icon_name="flag.fill"
             android_material_icon_name="flag"
             size={24}
-            color={colors.danger}
+            color={dangerColorValue}
           />
           <Text style={styles.sectionTitle}>Top Buyer Red Flags</Text>
         </View>
@@ -113,7 +117,7 @@ export default function ResultsScreen() {
             ios_icon_name="wrench.and.screwdriver.fill"
             android_material_icon_name="build"
             size={24}
-            color={colors.accent}
+            color={accentColorValue}
           />
           <Text style={styles.sectionTitle}>Top Fixes (Ranked by Impact)</Text>
         </View>
@@ -137,7 +141,7 @@ export default function ResultsScreen() {
                   ios_icon_name="clock"
                   android_material_icon_name="schedule"
                   size={16}
-                  color={colors.textSecondary}
+                  color={textSecondaryColorValue}
                 />
                 <Text style={styles.timeframeText}>{fix.timeframe}</Text>
               </View>
@@ -150,7 +154,7 @@ export default function ResultsScreen() {
             ios_icon_name="chart.pie.fill"
             android_material_icon_name="pie-chart"
             size={24}
-            color={colors.primary}
+            color={primaryColorValue}
           />
           <Text style={styles.sectionTitle}>Section Breakdown</Text>
         </View>

@@ -14,6 +14,7 @@ import {
   ThemeProvider,
 } from "@react-navigation/native";
 import { StatusBar } from "expo-status-bar";
+import ErrorBoundary from "@/components/ErrorBoundary";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -59,20 +60,21 @@ export default function RootLayout() {
   };
 
   return (
-    <>
+    <ErrorBoundary>
       <StatusBar style="auto" animated />
       <ThemeProvider
         value={colorScheme === "dark" ? CustomDarkTheme : CustomDefaultTheme}
       >
-        <GestureHandlerRootView>
+        <GestureHandlerRootView style={{ flex: 1 }}>
           <Stack screenOptions={{ headerShown: false }}>
-            <Stack.Screen name="index" />
-            <Stack.Screen name="assessment" />
-            <Stack.Screen name="results" />
+            <Stack.Screen name="index" options={{ title: "Exit Ready" }} />
+            <Stack.Screen name="assessment" options={{ title: "Assessment" }} />
+            <Stack.Screen name="results" options={{ title: "Results" }} />
+            <Stack.Screen name="+not-found" options={{ title: "Not Found" }} />
           </Stack>
           <SystemBars style={"auto"} />
         </GestureHandlerRootView>
       </ThemeProvider>
-    </>
+    </ErrorBoundary>
   );
 }

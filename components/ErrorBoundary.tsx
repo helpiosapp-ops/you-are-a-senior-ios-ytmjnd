@@ -1,23 +1,3 @@
-/**
- * Error Boundary Component Template
- *
- * Catches JavaScript errors anywhere in the child component tree,
- * logs those errors, and displays a fallback UI.
- *
- * Usage:
- * ```tsx
- * <ErrorBoundary>
- *   <App />
- * </ErrorBoundary>
- * ```
- *
- * Or wrap specific screens:
- * ```tsx
- * <ErrorBoundary fallback={<CustomErrorScreen />}>
- *   <ComplexFeature />
- * </ErrorBoundary>
- * ```
- */
 
 import React, { Component, ReactNode } from "react";
 import { View, Text, TouchableOpacity, StyleSheet, ScrollView } from "react-native";
@@ -34,7 +14,7 @@ interface State {
   errorInfo: React.ErrorInfo | null;
 }
 
-export class ErrorBoundary extends Component<Props, State> {
+class ErrorBoundary extends Component<Props, State> {
   constructor(props: Props) {
     super(props);
     this.state = {
@@ -44,29 +24,27 @@ export class ErrorBoundary extends Component<Props, State> {
     };
   }
 
-  static getDerivedStateFromError(error: Error): State {
-    return {
-      hasError: true,
-      error,
-      errorInfo: null,
-    };
+  static getDerivedStateFromError(error: Error): Partial<State> {
+    console.log('ErrorBoundary caught error:', error);
+    return { hasError: true };
   }
 
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
-    // Log error to console
-    console.error("Error caught by boundary:", error, errorInfo);
-
-    // Update state with error info
+    console.error("Uncaught error:", error);
+    console.error("Error info:", errorInfo);
+    
     this.setState({
       error,
       errorInfo,
     });
 
-    // Call custom error handler if provided
-    this.props.onError?.(error, errorInfo);
+    if (this.props.onError) {
+      this.props.onError(error, errorInfo);
+    }
   }
 
   handleReset = () => {
+    console.log('User tapped Reset button in ErrorBoundary');
     this.setState({
       hasError: false,
       error: null,
@@ -76,36 +54,29 @@ export class ErrorBoundary extends Component<Props, State> {
 
   render() {
     if (this.state.hasError) {
-      // Custom fallback UI
       if (this.props.fallback) {
         return this.props.fallback;
       }
 
-      // Default fallback UI
+      const errorMessage = this.state.error?.message || 'Unknown error';
+
       return (
         <View style={styles.container}>
-          <Text style={styles.title}>Oops! Something went wrong</Text>
-          <Text style={styles.message}>
-            We're sorry for the inconvenience. The app encountered an error.
-          </Text>
+          <ScrollView contentContainerStyle={styles.scrollContent}>
+            <Text style={styles.title}>Something went wrong</Text>
+            <Text style={styles.message}>
+              We're sorry for the inconvenience. Please try restarting the app.
+            </Text>
+            
+            <View style={styles.errorDetails}>
+              <Text style={styles.errorTitle}>Error Details:</Text>
+              <Text style={styles.errorText}>{errorMessage}</Text>
+            </View>
 
-          {__DEV__ && this.state.error && (
-            <ScrollView style={styles.errorDetails}>
-              <Text style={styles.errorTitle}>Error Details (Dev Only):</Text>
-              <Text style={styles.errorText}>
-                {this.state.error.toString()}
-              </Text>
-              {this.state.errorInfo && (
-                <Text style={styles.errorStack}>
-                  {this.state.errorInfo.componentStack}
-                </Text>
-              )}
-            </ScrollView>
-          )}
-
-          <TouchableOpacity style={styles.button} onPress={this.handleReset}>
-            <Text style={styles.buttonText}>Try Again</Text>
-          </TouchableOpacity>
+            <TouchableOpacity style={styles.button} onPress={this.handleReset}>
+              <Text style={styles.buttonText}>Try Again</Text>
+            </TouchableOpacity>
+          </ScrollView>
         </View>
       );
     }
@@ -117,57 +88,61 @@ export class ErrorBoundary extends Component<Props, State> {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    padding: 24,
-    backgroundColor: "#fff",
+    backgroundColor: '#f8f9fa',
+  },
+  scrollContent: {
+    flexGrow: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
   },
   title: {
     fontSize: 24,
-    fontWeight: "bold",
-    marginBottom: 16,
-    color: "#000",
+    fontWeight: 'bold',
+    color: '#1a202c',
+    marginBottom: 10,
+    textAlign: 'center',
   },
   message: {
     fontSize: 16,
-    textAlign: "center",
-    color: "#666",
-    marginBottom: 24,
+    color: '#4a5568',
+    textAlign: 'center',
+    marginBottom: 20,
+    lineHeight: 24,
   },
   errorDetails: {
-    maxHeight: 200,
-    width: "100%",
-    padding: 16,
-    backgroundColor: "#f5f5f5",
+    backgroundColor: '#fff',
     borderRadius: 8,
-    marginBottom: 24,
+    padding: 16,
+    marginBottom: 20,
+    width: '100%',
+    borderWidth: 1,
+    borderColor: '#e2e8f0',
   },
   errorTitle: {
     fontSize: 14,
-    fontWeight: "600",
+    fontWeight: '600',
+    color: '#1a202c',
     marginBottom: 8,
-    color: "#FF3B30",
   },
   errorText: {
     fontSize: 12,
-    color: "#333",
-    fontFamily: "monospace",
-    marginBottom: 8,
-  },
-  errorStack: {
-    fontSize: 10,
-    color: "#666",
-    fontFamily: "monospace",
+    color: '#f56565',
+    fontFamily: 'monospace',
   },
   button: {
-    backgroundColor: "#007AFF",
+    backgroundColor: '#1e3a5f',
     paddingHorizontal: 32,
-    paddingVertical: 12,
+    paddingVertical: 16,
     borderRadius: 8,
+    minWidth: 200,
   },
   buttonText: {
-    color: "#fff",
+    color: '#ffffff',
     fontSize: 16,
-    fontWeight: "600",
+    fontWeight: '600',
+    textAlign: 'center',
   },
 });
+
+export default ErrorBoundary;
