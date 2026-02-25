@@ -1,15 +1,14 @@
-
 {
   "expo": {
     "name": "Exit Ready",
     "slug": "exit-ready",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/app-icon-gax.png",
+    "icon": "./assets/images/app-icon-gxa.png",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/images/app-icon-gax.png",
+      "image": "./assets/images/app-icon-gxa.png",
       "resizeMode": "contain",
       "backgroundColor": "#1e3a5f"
     },
@@ -23,7 +22,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/app-icon-gax.png",
+        "foregroundImage": "./assets/images/app-icon-gxa.png",
         "backgroundColor": "#1e3a5f"
       },
       "edgeToEdgeEnabled": true,
