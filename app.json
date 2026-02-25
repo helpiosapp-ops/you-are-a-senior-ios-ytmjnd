@@ -5,11 +5,11 @@
     "slug": "exit-ready",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/app-icon-nnd.png",
+    "icon": "./assets/images/app-icon-gax.png",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/images/app-icon-nnd.png",
+      "image": "./assets/images/app-icon-gax.png",
       "resizeMode": "contain",
       "backgroundColor": "#1e3a5f"
     },
@@ -23,7 +23,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/app-icon-nnd.png",
+        "foregroundImage": "./assets/images/app-icon-gax.png",
         "backgroundColor": "#1e3a5f"
       },
       "edgeToEdgeEnabled": true,
@@ -42,7 +42,7 @@
         "expo-splash-screen",
         {
           "backgroundColor": "#1e3a5f",
-          "image": "./assets/images/app-icon-nnd.png",
+          "image": "./assets/images/app-icon-gax.png",
           "imageWidth": 200
         }
       ]
@@ -53,6 +53,6 @@
     },
     "extra": {
       "router": {}
-    },
+    }
   }
 }
