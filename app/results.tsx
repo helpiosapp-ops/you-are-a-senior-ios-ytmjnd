@@ -20,6 +20,8 @@ export default function ResultsScreen() {
   }
 
   console.log('Displaying results - Score:', result.overallScore);
+  console.log('Top Red Flags count:', result.topRedFlags?.length || 0);
+  console.log('Top Fixes count:', result.topFixes?.length || 0);
 
   const handleStartOver = () => {
     console.log('User tapped Start Over button');
@@ -51,6 +53,11 @@ export default function ResultsScreen() {
   const accentColorValue = colors.accent;
   const primaryColorValue = colors.primary;
   const textSecondaryColorValue = colors.textSecondary;
+  const successColorValue = colors.success;
+
+  const hasRedFlags = result.topRedFlags && result.topRedFlags.length > 0;
+  const hasFixes = result.topFixes && result.topFixes.length > 0;
+  const hasSectionScores = result.sectionScores && result.sectionScores.length > 0;
 
   return (
     <SafeAreaView style={styles.container}>
@@ -94,23 +101,40 @@ export default function ResultsScreen() {
           <Text style={styles.sectionTitle}>Top Buyer Red Flags</Text>
         </View>
 
-        {result.topRedFlags.map((flag, index) => {
-          const flagKey = `flag-${index}`;
-          const severityColor = getSeverityColor(flag.severity);
-          const severityText = flag.severity.toUpperCase();
-          
-          return (
-            <View key={flagKey} style={styles.card}>
-              <View style={styles.flagHeader}>
-                <Text style={styles.flagTitle}>{flag.title}</Text>
-                <View style={[styles.severityBadge, { backgroundColor: severityColor }]}>
-                  <Text style={styles.severityBadgeText}>{severityText}</Text>
+        {hasRedFlags ? (
+          <>
+            {result.topRedFlags.map((flag, index) => {
+              const flagKey = `flag-${index}`;
+              const severityColor = getSeverityColor(flag.severity);
+              const severityText = flag.severity.toUpperCase();
+              
+              return (
+                <View key={flagKey} style={styles.card}>
+                  <View style={styles.flagHeader}>
+                    <Text style={styles.flagTitle}>{flag.title}</Text>
+                    <View style={[styles.severityBadge, { backgroundColor: severityColor }]}>
+                      <Text style={styles.severityBadgeText}>{severityText}</Text>
+                    </View>
+                  </View>
+                  <Text style={styles.flagDescription}>{flag.description}</Text>
                 </View>
-              </View>
-              <Text style={styles.flagDescription}>{flag.description}</Text>
-            </View>
-          );
-        })}
+              );
+            })}
+          </>
+        ) : (
+          <View style={styles.emptyCard}>
+            <IconSymbol
+              ios_icon_name="checkmark.circle.fill"
+              android_material_icon_name="check-circle"
+              size={48}
+              color={successColorValue}
+            />
+            <Text style={styles.emptyTitle}>Excellent Work!</Text>
+            <Text style={styles.emptyDescription}>
+              No significant red flags identified based on your assessment. Your business shows strong acquisition readiness in key areas that matter to buyers.
+            </Text>
+          </View>
+        )}
 
         <View style={styles.sectionHeader}>
           <IconSymbol
@@ -122,60 +146,81 @@ export default function ResultsScreen() {
           <Text style={styles.sectionTitle}>Top Fixes (Ranked by Impact)</Text>
         </View>
 
-        {result.topFixes.map((fix, index) => {
-          const fixKey = `fix-${index}`;
-          const impactColor = getImpactColor(fix.impact);
-          const impactText = `${fix.impact.toUpperCase()} IMPACT`;
-          
-          return (
-            <View key={fixKey} style={styles.card}>
-              <View style={styles.fixHeader}>
-                <Text style={styles.fixTitle}>{fix.title}</Text>
-                <View style={[styles.impactBadge, { backgroundColor: impactColor }]}>
-                  <Text style={styles.impactBadgeText}>{impactText}</Text>
+        {hasFixes ? (
+          <>
+            {result.topFixes.map((fix, index) => {
+              const fixKey = `fix-${index}`;
+              const impactColor = getImpactColor(fix.impact);
+              const impactText = `${fix.impact.toUpperCase()} IMPACT`;
+              
+              return (
+                <View key={fixKey} style={styles.card}>
+                  <View style={styles.fixHeader}>
+                    <Text style={styles.fixTitle}>{fix.title}</Text>
+                    <View style={[styles.impactBadge, { backgroundColor: impactColor }]}>
+                      <Text style={styles.impactBadgeText}>{impactText}</Text>
+                    </View>
+                  </View>
+                  <Text style={styles.fixDescription}>{fix.description}</Text>
+                  <View style={styles.timeframeContainer}>
+                    <IconSymbol
+                      ios_icon_name="clock"
+                      android_material_icon_name="schedule"
+                      size={16}
+                      color={textSecondaryColorValue}
+                    />
+                    <Text style={styles.timeframeText}>{fix.timeframe}</Text>
+                  </View>
                 </View>
-              </View>
-              <Text style={styles.fixDescription}>{fix.description}</Text>
-              <View style={styles.timeframeContainer}>
-                <IconSymbol
-                  ios_icon_name="clock"
-                  android_material_icon_name="schedule"
-                  size={16}
-                  color={textSecondaryColorValue}
-                />
-                <Text style={styles.timeframeText}>{fix.timeframe}</Text>
-              </View>
-            </View>
-          );
-        })}
+              );
+            })}
+          </>
+        ) : (
+          <View style={styles.emptyCard}>
+            <IconSymbol
+              ios_icon_name="star.fill"
+              android_material_icon_name="star"
+              size={48}
+              color={successColorValue}
+            />
+            <Text style={styles.emptyTitle}>Outstanding Performance!</Text>
+            <Text style={styles.emptyDescription}>
+              Your business is performing exceptionally well across all key areas. No major improvements needed at this time.
+            </Text>
+          </View>
+        )}
 
-        <View style={styles.sectionHeader}>
-          <IconSymbol
-            ios_icon_name="chart.pie.fill"
-            android_material_icon_name="pie-chart"
-            size={24}
-            color={primaryColorValue}
-          />
-          <Text style={styles.sectionTitle}>Section Breakdown</Text>
-        </View>
-
-        {result.sectionScores.map((section, index) => {
-          const sectionKey = `section-${index}`;
-          const sectionScoreText = section.score.toString();
-          const sectionPercentage = section.score;
-          
-          return (
-            <View key={sectionKey} style={styles.card}>
-              <View style={styles.sectionRow}>
-                <Text style={styles.sectionName}>{section.section}</Text>
-                <Text style={styles.sectionScore}>{sectionScoreText}</Text>
-              </View>
-              <View style={styles.sectionProgressBar}>
-                <View style={[styles.sectionProgressFill, { width: `${sectionPercentage}%` }]} />
-              </View>
+        {hasSectionScores && (
+          <>
+            <View style={styles.sectionHeader}>
+              <IconSymbol
+                ios_icon_name="chart.pie.fill"
+                android_material_icon_name="pie-chart"
+                size={24}
+                color={primaryColorValue}
+              />
+              <Text style={styles.sectionTitle}>Section Breakdown</Text>
             </View>
-          );
-        })}
+
+            {result.sectionScores.map((section, index) => {
+              const sectionKey = `section-${index}`;
+              const sectionScoreText = section.score.toString();
+              const sectionPercentage = section.score;
+              
+              return (
+                <View key={sectionKey} style={styles.card}>
+                  <View style={styles.sectionRow}>
+                    <Text style={styles.sectionName}>{section.section}</Text>
+                    <Text style={styles.sectionScore}>{sectionScoreText}</Text>
+                  </View>
+                  <View style={styles.sectionProgressBar}>
+                    <View style={[styles.sectionProgressFill, { width: `${sectionPercentage}%` }]} />
+                  </View>
+                </View>
+              );
+            })}
+          </>
+        )}
 
         <View style={styles.disclaimerCard}>
           <Text style={styles.disclaimerTitle}>Disclaimer</Text>
@@ -346,6 +391,29 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: colors.textSecondary,
     marginLeft: 6,
+  },
+  emptyCard: {
+    backgroundColor: colors.card,
+    borderRadius: 12,
+    padding: 32,
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: colors.border,
+    alignItems: 'center',
+  },
+  emptyTitle: {
+    fontSize: 20,
+    fontWeight: '700',
+    color: colors.text,
+    marginTop: 16,
+    marginBottom: 8,
+    textAlign: 'center',
+  },
+  emptyDescription: {
+    fontSize: 15,
+    color: colors.textSecondary,
+    lineHeight: 22,
+    textAlign: 'center',
   },
   sectionRow: {
     flexDirection: 'row',
